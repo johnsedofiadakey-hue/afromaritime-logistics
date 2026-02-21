@@ -2,7 +2,7 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
-// --- JAY-BESIN LOGISTICS CLOUD CONFIGURATION ---
+// --- AFROMARITIME LOGISTICS CLOUD CONFIGURATION ---
 const firebaseConfig = {
   apiKey: "AIzaSyA2HzVUp5QIzAwl2bjeoNX8wmZ8VrL3W-8",
   authDomain: "jaybesinlogistics-38770.firebaseapp.com",

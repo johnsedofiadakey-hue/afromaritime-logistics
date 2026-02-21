@@ -109,7 +109,7 @@ const ManageUsers = () => {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             className="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold outline-none focus:border-blue-500 transition-all"
-                            placeholder="agent@jaybesin.com"
+                            placeholder="agent@afromaritime.com"
                             required
                         />
                     </div>
