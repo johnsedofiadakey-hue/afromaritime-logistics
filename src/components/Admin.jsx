@@ -398,10 +398,10 @@ export default function Admin({
                   </div>
                </div>
                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
-                  <StatCard label="Total Shipments" value={stats.activePackages} icon={Package} color="blue" />
+                  <StatCard label="Total Shipments" value={stats.activePackages} icon={Package} color="orange" />
                   <StatCard label="Total CBM" value={stats.totalVolume.toFixed(2)} icon={Container} color="slate" />
-                  <StatCard label="Revenue" value={`$${stats.totalRevenue.toLocaleString()}`} icon={DollarSign} color="green" />
-                  <StatCard label="Messages" value={stats.inboxCount} icon={MessageSquare} color="blue" />
+                  <StatCard label="Revenue" value={`$${stats.totalRevenue.toLocaleString()}`} icon={DollarSign} color="orange" />
+                  <StatCard label="Messages" value={stats.inboxCount} icon={MessageSquare} color="orange" />
                </div>
 
                <div className="bg-white p-5 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -411,7 +411,7 @@ export default function Admin({
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                      <div className="bg-slate-50 p-4 rounded-xl text-center border border-slate-100"><p className="text-[10px] text-slate-400 uppercase font-bold mb-1">Database</p><p className="text-green-600 font-bold text-sm">Online</p></div>
-                     <div className="bg-slate-50 p-4 rounded-xl text-center border border-slate-100"><p className="text-[10px] text-slate-400 uppercase font-bold mb-1">Sync Status</p><p className="text-blue-600 font-bold text-sm">Active</p></div>
+                     <div className="bg-slate-50 p-4 rounded-xl text-center border border-slate-100"><p className="text-[10px] text-slate-400 uppercase font-bold mb-1">Sync Status</p><p className="text-orange-600 font-bold text-sm">Active</p></div>
                   </div>
                </div>
             </div>
@@ -421,14 +421,14 @@ export default function Admin({
             <div className="space-y-4 md:space-y-6 animate-in fade-in">
                <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-200 pb-4 gap-4">
                   <h2 className="text-lg md:text-xl font-bold text-slate-800">Shipment Manifest</h2>
-                  <button onClick={() => openModal('manifest', 'create')} className="w-full md:w-auto bg-blue-600 text-white px-5 py-2 rounded-lg font-bold text-sm flex justify-center items-center gap-2 hover:bg-blue-700 transition-all shadow-md active:scale-95"><Plus size={16} /> New Entry</button>
+                  <button onClick={() => openModal('manifest', 'create')} className="w-full md:w-auto bg-orange-600 text-white px-5 py-2 rounded-lg font-bold text-sm flex justify-center items-center gap-2 hover:bg-orange-700 transition-all shadow-md active:scale-95"><Plus size={16} /> New Entry</button>
                </div>
 
                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
                   <div className="p-4 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row gap-4">
                      <div className="relative flex-1">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-                        <input className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:border-blue-500" placeholder="Search tracking ID or client..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+                        <input className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:border-orange-500" placeholder="Search tracking ID or client..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
                      </div>
                      {/* Bulk Actions - Stack on mobile */}
                      {selectedIds.length > 0 && (
@@ -451,11 +451,11 @@ export default function Admin({
                         <tbody className="divide-y divide-slate-100">
                            {filteredShipments.map(s => (
                               <tr key={s.id} className="hover:bg-slate-50 transition-colors">
-                                 <td className="p-4 text-center"><button onClick={() => setSelectedIds(p => p.includes(s.id) ? p.filter(i => i !== s.id) : [...p, s.id])}>{selectedIds.includes(s.id) ? <CheckSquare size={16} className="text-blue-600" /> : <Square size={16} className="text-slate-300" />}</button></td>
-                                 <td className="p-4 font-mono text-blue-600 font-bold">{s.trackingNumber}</td>
+                                 <td className="p-4 text-center"><button onClick={() => setSelectedIds(p => p.includes(s.id) ? p.filter(i => i !== s.id) : [...p, s.id])}>{selectedIds.includes(s.id) ? <CheckSquare size={16} className="text-orange-600" /> : <Square size={16} className="text-slate-300" />}</button></td>
+                                 <td className="p-4 font-mono text-orange-600 font-bold">{s.trackingNumber}</td>
                                  <td className="p-4 font-bold text-slate-700">{s.consigneeName} <span className="text-xs text-slate-400 font-normal block">{s.containerId || 'No Container'}</span></td>
                                  <td className="p-4">
-                                    <select value={s.status} onChange={e => updateShipment(s.id, { status: e.target.value })} className="bg-white border border-slate-200 rounded px-2 py-1 text-[10px] font-bold outline-none cursor-pointer hover:border-blue-500 text-slate-600">
+                                    <select value={s.status} onChange={e => updateShipment(s.id, { status: e.target.value })} className="bg-white border border-slate-200 rounded px-2 py-1 text-[10px] font-bold outline-none cursor-pointer hover:border-orange-500 text-slate-600">
                                        {LOGISTICS_STAGES.map(st => <option key={st} value={st}>{st}</option>)}
                                     </select>
                                  </td>
@@ -463,7 +463,7 @@ export default function Admin({
                                  <td className="p-4 text-right flex justify-end gap-2">
                                     <button onClick={() => setActiveTab('invoices')} className="text-slate-400 hover:text-purple-600 p-1.5 hover:bg-purple-50 rounded" title="Generate Invoice"><FileText size={16} /></button>
                                     <a href={getWhatsAppLink(s)} target="_blank" rel="noreferrer" className="text-green-600 hover:text-green-700 p-1.5 hover:bg-green-50 rounded"><MessageSquare size={16} /></a>
-                                    <button onClick={() => openModal('manifest', 'edit', s)} className="text-slate-400 hover:text-blue-600 p-1.5 hover:bg-blue-50 rounded"><Edit2 size={16} /></button>
+                                    <button onClick={() => openModal('manifest', 'edit', s)} className="text-slate-400 hover:text-orange-600 p-1.5 hover:bg-orange-50 rounded"><Edit2 size={16} /></button>
                                     <button onClick={() => deleteShipment(s.id)} className="text-slate-400 hover:text-red-600 p-1.5 hover:bg-red-50 rounded"><Trash2 size={16} /></button>
                                  </td>
                               </tr>
@@ -478,11 +478,11 @@ export default function Admin({
                         <div key={s.id} className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
                            <div className="flex justify-between items-start">
                               <div>
-                                 <span className="font-mono text-blue-600 font-bold text-lg">{s.trackingNumber}</span>
+                                 <span className="font-mono text-orange-600 font-bold text-lg">{s.trackingNumber}</span>
                                  <p className="font-bold text-slate-800 text-sm">{s.consigneeName}</p>
                               </div>
                               {/* MOBILE STATUS SELECT FIX */}
-                              <select value={s.status} onChange={e => updateShipment(s.id, { status: e.target.value })} className="bg-slate-100 text-slate-700 px-2 py-1 rounded-lg text-[10px] font-bold uppercase outline-none border border-transparent focus:border-blue-500">
+                              <select value={s.status} onChange={e => updateShipment(s.id, { status: e.target.value })} className="bg-slate-100 text-slate-700 px-2 py-1 rounded-lg text-[10px] font-bold uppercase outline-none border border-transparent focus:border-orange-500">
                                  {LOGISTICS_STAGES.map(st => <option key={st} value={st}>{st}</option>)}
                               </select>
                            </div>
@@ -494,7 +494,7 @@ export default function Admin({
 
                            <div className="flex justify-between gap-2 pt-2">
                               <a href={getWhatsAppLink(s)} className="flex-1 bg-green-50 text-green-600 py-2 rounded-lg flex items-center justify-center"><MessageSquare size={18} /></a>
-                              <button onClick={() => openModal('manifest', 'edit', s)} className="flex-1 bg-blue-50 text-blue-600 py-2 rounded-lg flex items-center justify-center"><Edit2 size={18} /></button>
+                              <button onClick={() => openModal('manifest', 'edit', s)} className="flex-1 bg-orange-50 text-orange-600 py-2 rounded-lg flex items-center justify-center"><Edit2 size={18} /></button>
                               <button onClick={() => deleteShipment(s.id)} className="flex-1 bg-red-50 text-red-600 py-2 rounded-lg flex items-center justify-center"><Trash2 size={18} /></button>
                            </div>
                         </div>
@@ -511,8 +511,8 @@ export default function Admin({
                <div className="bg-white p-4 md:p-6 rounded-xl border border-slate-200 shadow-sm">
                   <h3 className="text-sm font-bold text-slate-800 mb-4 uppercase tracking-wider">Category Hub</h3>
                   <div className="flex flex-col sm:flex-row gap-2 mb-4">
-                     <input className="flex-1 p-2 border border-slate-300 rounded-lg text-sm outline-none focus:border-blue-500" placeholder="New Category Name..." value={newCategoryName} onChange={e => setNewCategoryName(e.target.value)} />
-                     <button onClick={() => { if (newCategoryName.trim()) { addCategory(newCategoryName.toUpperCase()); setNewCategoryName(''); } }} className="bg-slate-900 text-white px-6 py-2 sm:py-0 rounded-lg text-sm font-bold hover:bg-blue-600 transition-all">Add Node</button>
+                     <input className="flex-1 p-2 border border-slate-300 rounded-lg text-sm outline-none focus:border-orange-500" placeholder="New Category Name..." value={newCategoryName} onChange={e => setNewCategoryName(e.target.value)} />
+                     <button onClick={() => { if (newCategoryName.trim()) { addCategory(newCategoryName.toUpperCase()); setNewCategoryName(''); } }} className="bg-slate-900 text-white px-6 py-2 sm:py-0 rounded-lg text-sm font-bold hover:bg-orange-600 transition-all">Add Node</button>
                   </div>
                   <div className="flex flex-wrap gap-2">{categories.map(c => <span key={c} className="bg-slate-100 border border-slate-200 px-3 py-1 rounded-full text-xs font-bold text-slate-600 flex items-center gap-2">{c} <button onClick={() => deleteCategory(c)} className="hover:text-red-500"><X size={12} /></button></span>)}</div>
                </div>
@@ -521,7 +521,7 @@ export default function Admin({
                   <h2 className="text-lg md:text-xl font-bold text-slate-800">Inventory Management</h2>
                   <div className="flex gap-4 w-full sm:w-auto">
                      <button onClick={() => setCurrency(c => c === 'USD' ? 'GHS' : 'USD')} className="flex-1 sm:flex-none bg-slate-100 text-slate-700 px-4 py-2 rounded-lg font-bold text-xs hover:bg-slate-200 transition-all flex items-center justify-center gap-2"><RefreshCw size={14} /> {currency}</button>
-                     <button onClick={() => openModal('product', 'create')} className="flex-1 sm:flex-none bg-blue-600 text-white px-5 py-2 rounded-lg font-bold text-sm flex items-center justify-center gap-2 hover:bg-blue-700 shadow-md"><Plus size={16} /> Add Product</button>
+                     <button onClick={() => openModal('product', 'create')} className="flex-1 sm:flex-none bg-orange-600 text-white px-5 py-2 rounded-lg font-bold text-sm flex items-center justify-center gap-2 hover:bg-orange-700 shadow-md"><Plus size={16} /> Add Product</button>
                   </div>
                </div>
                {/* RESPONSIVE GRID: 1 col mobile, 2 col tablet, 4 col desktop */}
@@ -533,13 +533,13 @@ export default function Admin({
                            <div className="absolute top-2 left-2 bg-slate-900/80 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded uppercase">{p.category}</div>
                            {/* MOBILE HOVER FIX: Make edit button visible (or use a dedicated logic) */}
                            <div className="absolute top-2 right-2 flex gap-1 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                              <button onClick={() => openModal('product', 'edit', p)} className="bg-white p-1.5 rounded-lg text-blue-600 shadow-lg"><Edit2 size={14} /></button>
+                              <button onClick={() => openModal('product', 'edit', p)} className="bg-white p-1.5 rounded-lg text-orange-600 shadow-lg"><Edit2 size={14} /></button>
                            </div>
                         </div>
                         <div className="p-4">
                            <h4 className="font-bold text-slate-900 truncate mb-1">{p.name}</h4>
                            <div className="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
-                              <span className="text-blue-600 font-bold">
+                              <span className="text-orange-600 font-bold">
                                  {currency === 'USD' ? `$${p.price}` : `₵${(parseFloat(p.price) * (parseFloat(settings.currencyRate) || 15.8)).toFixed(2)}`}
                               </span>
                               <button onClick={() => deleteProduct(p.id)} className="text-slate-300 hover:text-red-500 p-1.5 hover:bg-red-50 rounded"><Trash2 size={16} /></button>
@@ -554,14 +554,14 @@ export default function Admin({
 
          case 'vehicle': return (
             <div className="space-y-4 md:space-y-6 animate-in fade-in pb-20">
-               <div className="flex justify-between items-center pb-4 border-b border-slate-200"><h2 className="text-lg md:text-xl font-bold text-slate-800">Vehicle Studio</h2><button onClick={() => openModal('vehicle', 'create')} className="bg-blue-600 text-white px-5 py-2 rounded-lg font-bold text-sm flex items-center gap-2 hover:bg-blue-700"><Plus size={16} /> Add Vehicle</button></div>
+               <div className="flex justify-between items-center pb-4 border-b border-slate-200"><h2 className="text-lg md:text-xl font-bold text-slate-800">Vehicle Studio</h2><button onClick={() => openModal('vehicle', 'create')} className="bg-orange-600 text-white px-5 py-2 rounded-lg font-bold text-sm flex items-center gap-2 hover:bg-orange-700"><Plus size={16} /> Add Vehicle</button></div>
                {/* RESPONSIVE GRID: 1 col mobile, 3 col desktop */}
                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
                   {vehicles.map(v => (
                      <div key={v.id} className="bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg transition-all group">
                         <div className="h-48 bg-slate-100 relative overflow-hidden">
                            {v.images?.[0] && <img src={v.images[0]} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
-                           <div className="absolute top-2 right-2 bg-blue-600 text-white text-[10px] font-bold px-2 py-1 rounded">{v.condition}</div>
+                           <div className="absolute top-2 right-2 bg-orange-600 text-white text-[10px] font-bold px-2 py-1 rounded">{v.condition}</div>
                            {/* MOBILE HOVER FIX: Make edit button visible on mobile */}
                            <div className="absolute inset-0 bg-black/40 flex items-center justify-center md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                               <button onClick={() => openModal('vehicle', 'edit', v)} className="bg-white px-4 py-2 rounded-lg font-bold text-xs flex items-center gap-2 shadow-lg"><Edit2 size={14} /> Edit Specifications</button>
@@ -591,7 +591,7 @@ export default function Admin({
                   <div key={m.id} className="bg-white p-4 md:p-6 rounded-xl border border-slate-200 shadow-sm">
                      <div className="flex flex-col sm:flex-row justify-between items-start mb-2 gap-2">
                         <div><h4 className="font-bold text-slate-900">{m.name}</h4><p className="text-xs text-slate-500">{m.email} • {m.phone}</p></div>
-                        <span className="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase">{m.subject}</span>
+                        <span className="bg-orange-50 text-orange-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase">{m.subject}</span>
                      </div>
                      <p className="text-sm text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100 italic">"{m.message}"</p>
                      <p className="text-[10px] text-slate-400 mt-3 font-bold uppercase">{m.createdAt}</p>
@@ -614,8 +614,8 @@ export default function Admin({
                   <div className="bg-white p-4 md:p-8 rounded-xl border border-slate-200 shadow-sm">
                      <h3 className="text-sm font-bold text-slate-900 mb-6 uppercase tracking-wider border-b border-slate-100 pb-2">Terminal Identity</h3>
                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
-                        <div className="space-y-2"><label className="text-xs font-bold text-slate-500">Logo</label><div className="h-32 border-2 border-dashed border-slate-200 rounded-xl flex items-center justify-center relative hover:border-blue-500 group">{localSettings.logo ? <img src={localSettings.logo} className="h-full object-contain p-4 group-hover:scale-110 transition-transform" /> : <span className="text-xs text-slate-400">Upload</span>}<input type="file" onChange={e => handleFileUpload(e, 'logo', 'settings')} className="absolute inset-0 opacity-0 cursor-pointer" /></div></div>
-                        <div className="space-y-2"><label className="text-xs font-bold text-slate-500">Hero Image</label><div className="h-32 border-2 border-dashed border-slate-200 rounded-xl flex items-center justify-center relative hover:border-blue-500 group">{localSettings.heroImg ? <img src={localSettings.heroImg} className="w-full h-full object-cover group-hover:opacity-80 transition-opacity" /> : <span className="text-xs text-slate-400">Upload</span>}<input type="file" onChange={e => handleFileUpload(e, 'heroImg', 'settings')} className="absolute inset-0 opacity-0 cursor-pointer" /></div></div>
+                        <div className="space-y-2"><label className="text-xs font-bold text-slate-500">Logo</label><div className="h-32 border-2 border-dashed border-slate-200 rounded-xl flex items-center justify-center relative hover:border-orange-500 group">{localSettings.logo ? <img src={localSettings.logo} className="h-full object-contain p-4 group-hover:scale-110 transition-transform" /> : <span className="text-xs text-slate-400">Upload</span>}<input type="file" onChange={e => handleFileUpload(e, 'logo', 'settings')} className="absolute inset-0 opacity-0 cursor-pointer" /></div></div>
+                        <div className="space-y-2"><label className="text-xs font-bold text-slate-500">Hero Image</label><div className="h-32 border-2 border-dashed border-slate-200 rounded-xl flex items-center justify-center relative hover:border-orange-500 group">{localSettings.heroImg ? <img src={localSettings.heroImg} className="w-full h-full object-cover group-hover:opacity-80 transition-opacity" /> : <span className="text-xs text-slate-400">Upload</span>}<input type="file" onChange={e => handleFileUpload(e, 'heroImg', 'settings')} className="absolute inset-0 opacity-0 cursor-pointer" /></div></div>
                         <FormInput label="Site Display Name" value={localSettings.heroTitle} onChange={v => handleSettingChange('heroTitle', v)} />
                         <FormInput label="Hero Tagline" value={localSettings.heroSubtitle} onChange={v => handleSettingChange('heroSubtitle', v)} />
                         <FormInput label="Support Email" value={localSettings.companyEmail} onChange={v => handleSettingChange('companyEmail', v)} />
@@ -640,7 +640,7 @@ export default function Admin({
                   {hasChanges && (
                      <div className="fixed bottom-6 right-6 z-50 flex gap-4">
                         <button onClick={() => { setLocalSettings(settings); setHasChanges(false); }} className="bg-white text-slate-600 px-6 py-3 rounded-xl shadow-lg font-bold border border-slate-200 hover:bg-slate-50">Discard</button>
-                        <button onClick={() => { setSettings(localSettings); setHasChanges(false); alert("Cloud Settings Synchronized."); }} className="bg-blue-600 text-white px-8 py-3 rounded-xl shadow-lg font-bold hover:bg-blue-700 flex items-center gap-2 animate-bounce-short"><Save size={16} /> Push to Cloud</button>
+                        <button onClick={() => { setSettings(localSettings); setHasChanges(false); alert("Cloud Settings Synchronized."); }} className="bg-orange-600 text-white px-8 py-3 rounded-xl shadow-lg font-bold hover:bg-orange-700 flex items-center gap-2 animate-bounce-short"><Save size={16} /> Push to Cloud</button>
                      </div>
                   )}
                </div>
@@ -663,7 +663,7 @@ export default function Admin({
          <aside className={`fixed inset-y-0 left-0 z-30 w-64 bg-slate-900 flex flex-col transition-transform duration-300 md:relative md:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} shadow-xl md:shadow-none pt-[env(safe-area-inset-top)] md:pt-0`}>
             <div className="min-h-[4rem] flex items-center px-6 border-b border-slate-800 justify-between md:justify-start bg-slate-950">
                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">AF</div>
+                  <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">AF</div>
                   <div className="font-semibold text-white tracking-tight">Afromaritime</div>
                </div>
                {/* Close Button for Mobile */}
@@ -707,13 +707,13 @@ export default function Admin({
                   </button>
                   <span className="font-bold text-slate-900 tracking-tight text-lg">Afromaritime</span>
                </div>
-               <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-bold text-xs ring-2 ring-white shadow-sm">
+               <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center text-orange-700 font-bold text-xs ring-2 ring-white shadow-sm">
                   {currentUser?.email?.[0].toUpperCase() || 'A'}
                </div>
             </div>
 
             {/* CONTENT AREA: Native scrolling momentum */}
-            <div className="flex-1 overflow-y-auto p-4 pb-[calc(8rem+env(safe-area-inset-bottom))] md:p-8 overscroll-y-contain -webkit-overflow-scrolling-touch hide-scrollbar selection:bg-blue-100">
+            <div className="flex-1 overflow-y-auto p-4 pb-[calc(8rem+env(safe-area-inset-bottom))] md:p-8 overscroll-y-contain -webkit-overflow-scrolling-touch hide-scrollbar selection:bg-orange-100">
                {renderContent()}
             </div>
 

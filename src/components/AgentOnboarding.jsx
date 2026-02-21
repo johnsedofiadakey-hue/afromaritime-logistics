@@ -66,16 +66,16 @@ export default function AgentOnboarding({ setView, theme }) {
    };
 
    return (
-      <div className="min-h-screen bg-slate-50 pt-24 pb-20 font-sans text-slate-900 selection:bg-blue-600 selection:text-white">
+      <div className="min-h-screen bg-slate-50 pt-24 pb-20 font-sans text-slate-900 selection:bg-orange-600 selection:text-white">
          <div className="max-w-7xl mx-auto px-6">
 
             {/* --- HEADER --- */}
             <div className="text-center mb-16 border-b border-slate-200 pb-12">
                <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 text-white text-[10px] font-bold uppercase tracking-widest mb-6">
-                  <Briefcase size={12} className="text-blue-400" /> Recruitment Protocol
+                  <Briefcase size={12} className="text-orange-400" /> Recruitment Protocol
                </div>
                <h1 className="text-4xl md:text-6xl font-black text-slate-900 uppercase tracking-tight mb-6">
-                  Affiliate <span className="text-blue-600">Network</span>
+                  Affiliate <span className="text-orange-600">Network</span>
                </h1>
                <p className="text-slate-500 max-w-2xl mx-auto text-lg font-medium">
                   Join the West African logistics grid. Monetize your network by referring importers to the Afromaritime infrastructure.
@@ -94,7 +94,7 @@ export default function AgentOnboarding({ setView, theme }) {
                      <div className="absolute top-0 right-0 p-6 opacity-10"><DollarSign size={100} /></div>
 
                      <div className="relative z-10">
-                        <h3 className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-8 flex items-center gap-2">
+                        <h3 className="text-xs font-bold text-orange-400 uppercase tracking-widest mb-8 flex items-center gap-2">
                            <BarChart3 size={14} /> Earnings Simulator
                         </h3>
 
@@ -108,7 +108,7 @@ export default function AgentOnboarding({ setView, theme }) {
                               min="5" max="200"
                               value={volume}
                               onChange={(e) => setVolume(e.target.value)}
-                              className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400 transition-all"
+                              className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500 hover:accent-orange-400 transition-all"
                            />
                            <div className="flex justify-between text-[10px] text-slate-500 mt-2 font-mono">
                               <span>5 CBM</span>
@@ -125,7 +125,7 @@ export default function AgentOnboarding({ setView, theme }) {
                               <span className="text-xs font-bold text-slate-500 self-end mb-2">USD</span>
                            </div>
                            {volume > 50 && (
-                              <div className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-yellow-400 uppercase bg-yellow-400/10 px-2 py-1 rounded">
+                              <div className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-orange-400 uppercase bg-orange-400/10 px-2 py-1 rounded">
                                  <TrendingUp size={10} /> Includes High-Volume Bonus
                               </div>
                            )}
@@ -171,7 +171,7 @@ export default function AgentOnboarding({ setView, theme }) {
                         </div>
                         <div className="flex gap-1">
                            {[1, 2, 3].map(i => (
-                              <div key={i} className={`h-1.5 w-8 rounded-full transition-colors ${step >= i ? 'bg-blue-600' : 'bg-slate-200'}`} />
+                              <div key={i} className={`h-1.5 w-8 rounded-full transition-colors ${step >= i ? 'bg-orange-600' : 'bg-slate-200'}`} />
                            ))}
                         </div>
                      </div>
@@ -213,7 +213,7 @@ export default function AgentOnboarding({ setView, theme }) {
                                           <select
                                              value={formState.focus}
                                              onChange={e => setFormState({ ...formState, focus: e.target.value })}
-                                             className="w-full p-4 bg-slate-50 border border-slate-200 rounded-md outline-none focus:border-blue-600 font-bold text-sm uppercase transition-all"
+                                             className="w-full p-4 bg-slate-50 border border-slate-200 rounded-md outline-none focus:border-orange-600 font-bold text-sm uppercase transition-all"
                                           >
                                              <option>General Cargo Import</option>
                                              <option>Vehicle Dealership</option>
@@ -233,7 +233,7 @@ export default function AgentOnboarding({ setView, theme }) {
                                        </div>
                                        <div className="p-6 bg-slate-50 border border-slate-200 rounded-md">
                                           <div className="flex gap-4">
-                                             <ShieldCheck className="text-blue-600 shrink-0" size={24} />
+                                             <ShieldCheck className="text-orange-600 shrink-0" size={24} />
                                              <p className="text-xs text-slate-600 leading-relaxed font-medium">
                                                 I verify that all provided information is accurate. I agree to operate within the Afromaritime Logistics compliance framework and understand that fraudulent activity will result in immediate termination of the agent node.
                                              </p>
@@ -244,7 +244,7 @@ export default function AgentOnboarding({ setView, theme }) {
                                              type="checkbox"
                                              checked={formState.agreed}
                                              onChange={e => setFormState({ ...formState, agreed: e.target.checked })}
-                                             className="w-5 h-5 accent-blue-600"
+                                             className="w-5 h-5 accent-orange-600"
                                           />
                                           <span className="text-xs font-bold text-slate-700 uppercase">I Accept the Master Protocol Terms</span>
                                        </label>
@@ -265,7 +265,7 @@ export default function AgentOnboarding({ setView, theme }) {
                                  <p className="text-slate-500 max-w-sm mx-auto mb-8 text-sm">
                                     Your data has been encrypted and transmitted to HQ. Our onboarding team will contact you within 24 hours.
                                  </p>
-                                 <button onClick={handleReset} className="text-xs font-bold text-slate-400 hover:text-slate-600 uppercase tracking-widest">
+                                 <button onClick={handleReset} className="text-xs font-bold text-slate-400 hover:text-orange-600 uppercase tracking-widest">
                                     Start New Application
                                  </button>
                               </motion.div>
@@ -283,7 +283,7 @@ export default function AgentOnboarding({ setView, theme }) {
                            <button
                               onClick={() => step < 3 ? setStep(step + 1) : handleSubmit()}
                               disabled={(step === 3 && !formState.agreed) || isSubmitting}
-                              className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-widest rounded-md transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="px-8 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs uppercase tracking-widest rounded-md transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                            >
                               {isSubmitting ? "Transmitting..." : (step === 3 ? "Submit Data" : "Next Phase")} <ArrowRight size={14} />
                            </button>
@@ -302,7 +302,7 @@ export default function AgentOnboarding({ setView, theme }) {
 
 const BenefitRow = ({ icon: Icon, title, desc }) => (
    <div className="flex gap-4 group">
-      <div className="w-10 h-10 bg-slate-50 border border-slate-200 rounded-md flex items-center justify-center shrink-0 group-hover:border-blue-500 group-hover:text-blue-600 transition-colors">
+      <div className="w-10 h-10 bg-slate-50 border border-slate-200 rounded-md flex items-center justify-center shrink-0 group-hover:border-orange-500 group-hover:text-orange-600 transition-colors">
          <Icon size={18} />
       </div>
       <div>
@@ -318,7 +318,7 @@ const FormInput = ({ label, placeholder, value, onChange }) => (
       <input
          value={value}
          onChange={e => onChange(e.target.value)}
-         className="w-full p-4 bg-slate-50 border border-slate-200 rounded-md outline-none focus:border-blue-600 font-bold text-sm uppercase transition-all placeholder:text-slate-300"
+         className="w-full p-4 bg-slate-50 border border-slate-200 rounded-md outline-none focus:border-orange-600 font-bold text-sm uppercase transition-all placeholder:text-slate-300"
          placeholder={placeholder}
       />
    </div>

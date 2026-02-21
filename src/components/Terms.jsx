@@ -29,7 +29,7 @@ export default function Terms({ theme }) {
           <p>
             All shipments managed through Afromaritime Logistics are subject to international maritime and aviation laws. Transit times are estimates based on carrier schedules and may fluctuate due to port congestion at Tema or KIA.
           </p>
-          <div className="bg-slate-50 p-6 rounded-lg border-l-4 border-blue-600">
+          <div className="bg-slate-50 p-6 rounded-lg border-l-4 border-orange-600">
             <h4 className="font-bold text-slate-900 mb-2 uppercase text-xs tracking-widest">Key Provisions</h4>
             <ul className="list-disc pl-5 space-y-2">
               <li>Afromaritime operates as a logistics facilitator; final delivery is contingent on Ghana Customs clearance processes.</li>
@@ -49,12 +49,12 @@ export default function Terms({ theme }) {
           <p>
             Industrial sourcing and vehicle procurement through our China Hub require a 70% mobilization commitment unless otherwise agreed upon in writing.
           </p>
-          <div className="bg-blue-50 border border-blue-100 p-6 rounded-lg">
+          <div className="bg-orange-50 border border-orange-100 p-6 rounded-lg">
             <div className="flex gap-3">
-              <Info className="text-blue-600 shrink-0" size={20} />
+              <Info className="text-orange-600 shrink-0" size={20} />
               <div>
-                <p className="text-blue-900 font-bold mb-1">Vehicle Warranty Notice</p>
-                <p className="text-blue-700 text-xs">Afromaritime provides inspection reports for all vehicle assets, but factory warranties are governed solely by the Original Equipment Manufacturer (OEM) in China.</p>
+                <p className="text-orange-900 font-bold mb-1">Vehicle Warranty Notice</p>
+                <p className="text-orange-700 text-xs">Afromaritime provides inspection reports for all vehicle assets, but factory warranties are governed solely by the Original Equipment Manufacturer (OEM) in China.</p>
               </div>
             </div>
           </div>
@@ -139,12 +139,12 @@ export default function Terms({ theme }) {
                 key={section.id}
                 onClick={() => setActiveSection(section.id)}
                 className={`w-full flex items-center justify-between p-4 rounded-lg transition-all duration-200 text-sm font-bold uppercase tracking-wide ${activeSection === section.id
-                    ? 'bg-white text-blue-600 shadow-lg shadow-slate-100 border border-slate-100 translate-x-2'
-                    : 'text-slate-500 hover:bg-white hover:text-slate-900 hover:shadow-sm'
+                  ? 'bg-white text-orange-600 shadow-lg shadow-slate-100 border border-slate-100 translate-x-2'
+                  : 'text-slate-500 hover:bg-white hover:text-slate-900 hover:shadow-sm'
                   }`}
               >
                 <div className="flex items-center gap-3">
-                  <section.icon size={18} className={activeSection === section.id ? 'text-blue-600' : 'text-slate-400'} />
+                  <section.icon size={18} className={activeSection === section.id ? 'text-orange-600' : 'text-slate-400'} />
                   <span>{section.title}</span>
                 </div>
                 {activeSection === section.id && <ChevronRight size={16} />}
@@ -157,7 +157,7 @@ export default function Terms({ theme }) {
                 <p className="text-xs text-slate-400 leading-relaxed mb-4">
                   Contact our legal compliance node for specific inquiries regarding imports.
                 </p>
-                <button className="text-xs font-bold text-blue-400 uppercase flex items-center gap-2 hover:text-white transition-colors">
+                <button className="text-xs font-bold text-orange-400 uppercase flex items-center gap-2 hover:text-white transition-colors">
                   Contact Support <ChevronRight size={12} />
                 </button>
               </div>
@@ -171,7 +171,7 @@ export default function Terms({ theme }) {
           <div className="lg:col-span-8">
             <div className="bg-white p-8 md:p-12 rounded-xl shadow-lg shadow-slate-200/50 border border-slate-100 min-h-[600px] flex flex-col">
               <div className="flex items-center gap-4 mb-10 pb-8 border-b border-slate-100">
-                <div className="w-14 h-14 bg-slate-50 rounded-xl flex items-center justify-center text-blue-600 border border-slate-100">
+                <div className="w-14 h-14 bg-slate-50 rounded-xl flex items-center justify-center text-orange-600 border border-slate-100">
                   <activeContent.icon size={28} />
                 </div>
                 <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">{activeContent.title}</h2>
@@ -183,10 +183,10 @@ export default function Terms({ theme }) {
 
               {/* FOOTER ACTIONS */}
               <div className="mt-12 pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-end gap-4">
-                <button className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-600 uppercase tracking-widest hover:bg-white hover:border-blue-200 transition-all">
+                <button className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-600 uppercase tracking-widest hover:bg-white hover:border-orange-200 transition-all">
                   <ExternalLink size={16} /> Open in New Tab
                 </button>
-                <button className="flex items-center justify-center gap-2 px-8 py-4 bg-blue-600 text-white rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-blue-700 transition-all shadow-lg shadow-blue-200">
+                <button className="flex items-center justify-center gap-2 px-8 py-4 bg-orange-600 text-white rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-orange-700 transition-all shadow-lg shadow-orange-200">
                   <Download size={16} /> Download PDF
                 </button>
               </div>

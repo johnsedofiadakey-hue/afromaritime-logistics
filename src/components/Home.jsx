@@ -116,7 +116,7 @@ export default function Home({ settings, setView, theme }) {
    };
 
    return (
-      <div className="bg-slate-50 min-h-screen font-sans text-slate-900 selection:bg-blue-600 selection:text-white">
+      <div className="bg-slate-50 min-h-screen font-sans text-slate-900 selection:bg-orange-600 selection:text-white">
 
          {/* --- HERO: COMMAND CENTER --- */}
          <section className="relative min-h-[90vh] flex flex-col justify-center bg-slate-900 overflow-hidden pt-20">
@@ -135,21 +135,21 @@ export default function Home({ settings, setView, theme }) {
             {/* Content Layer */}
             <div className="relative z-10 max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
                <div className="lg:col-span-7">
-                  <div className="inline-flex items-center gap-3 px-3 py-1 border border-blue-500/30 bg-blue-900/10 backdrop-blur-sm mb-8 rounded">
-                     <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></div>
-                     <span className="text-blue-300 text-[10px] font-bold uppercase tracking-[0.2em]">
+                  <div className="inline-flex items-center gap-3 px-3 py-1 border border-orange-500/30 bg-orange-900/10 backdrop-blur-sm mb-8 rounded">
+                     <div className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></div>
+                     <span className="text-orange-300 text-[10px] font-bold uppercase tracking-[0.2em]">
                         Next Loading: {settings.nextLoadingDate || "TBA"}
                      </span>
                   </div>
 
                   <h1 className="text-5xl md:text-7xl font-black text-white leading-[0.95] mb-8 uppercase tracking-tight">
                      {settings.heroTitle || "Global Sourcing."} <br />
-                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">
+                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">
                         Logistics.
                      </span>
                   </h1>
 
-                  <p className="text-lg text-slate-400 mb-10 leading-relaxed max-w-xl font-medium border-l-2 border-blue-600 pl-6">
+                  <p className="text-lg text-slate-400 mb-10 leading-relaxed max-w-xl font-medium border-l-2 border-orange-600 pl-6">
                      {settings.heroSubtitle || "The master node for Ghana-China logistics."}
                   </p>
 
@@ -166,7 +166,7 @@ export default function Home({ settings, setView, theme }) {
                      </div>
                      <button
                         type="submit"
-                        className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-widest transition-all rounded-b-lg sm:rounded-r-lg sm:rounded-bl-none"
+                        className="px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs uppercase tracking-widest transition-all rounded-b-lg sm:rounded-r-lg sm:rounded-bl-none"
                      >
                         Trace
                      </button>
@@ -182,7 +182,7 @@ export default function Home({ settings, setView, theme }) {
                      </h3>
                      <div className="space-y-4">
                         <RateDisplay label="Sea Freight" value={`$${settings.seaRate || '0'}`} unit="/ CBM" color="green" />
-                        <RateDisplay label="Air General" value={`$${settings.airRates?.normal || '0'}`} unit="/ KG" color="blue" />
+                        <RateDisplay label="Air General" value={`$${settings.airRates?.normal || '0'}`} unit="/ KG" color="orange" />
                         <RateDisplay label="Air Battery" value={`$${settings.airRates?.battery || '0'}`} unit="/ KG" color="purple" />
                         <RateDisplay label="Air Express" value={`$${settings.airRates?.express || '0'}`} unit="/ KG" color="orange" />
                      </div>
@@ -209,9 +209,9 @@ export default function Home({ settings, setView, theme }) {
                   <div className="bg-slate-900 text-white p-6 flex justify-between items-start">
                      <div>
                         <div className="flex flex-wrap items-center gap-2 mb-2">
-                           <span className="bg-blue-600 text-xs font-bold px-2 py-0.5 rounded uppercase">Verified Shipment</span>
+                           <span className="bg-orange-600 text-xs font-bold px-2 py-0.5 rounded uppercase">Verified Shipment</span>
                            {trackedShipment.containerId && (
-                              <span className="bg-indigo-500 text-xs font-bold px-2 py-0.5 rounded uppercase flex items-center gap-1">
+                              <span className="bg-slate-700 text-xs font-bold px-2 py-0.5 rounded uppercase flex items-center gap-1">
                                  <Container size={10} /> {trackedShipment.containerId}
                               </span>
                            )}
@@ -234,21 +234,21 @@ export default function Home({ settings, setView, theme }) {
                      </div>
                      <div className="relative h-2 bg-slate-200 rounded-full mb-4">
                         <div
-                           className="absolute top-0 left-0 h-full bg-green-500 rounded-full transition-all duration-1000"
+                           className="absolute top-0 left-0 h-full bg-orange-500 rounded-full transition-all duration-1000"
                            style={{ width: `${((trackedShipment.statusStage + 1) / logisticsStages.length) * 100}%` }}
                         ></div>
                      </div>
                      <div className="flex items-center gap-3 text-sm font-bold text-slate-800">
-                        <Activity className="text-blue-600" size={18} />
-                        Current Status: <span className="text-blue-600">{logisticsStages[trackedShipment.statusStage]}</span>
+                        <Activity className="text-orange-600" size={18} />
+                        Current Status: <span className="text-orange-600">{logisticsStages[trackedShipment.statusStage]}</span>
                      </div>
                   </div>
 
                   {/* Financials & Details Grid */}
                   <div className="p-6 overflow-y-auto">
                      <div className="grid grid-cols-2 gap-4 mb-6">
-                        <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
-                           <div className="flex items-center gap-2 text-blue-600 mb-2">
+                        <div className="bg-orange-50 p-4 rounded-xl border border-orange-100">
+                           <div className="flex items-center gap-2 text-orange-600 mb-2">
                               <Box size={18} />
                               <span className="text-xs font-bold uppercase">Total Volume</span>
                            </div>
@@ -312,7 +312,7 @@ export default function Home({ settings, setView, theme }) {
                      Generate your unique identification tag. Mandatory for all cargo sent to our China terminals.
                   </p>
                </div>
-               <div className="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-widest">
+               <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest">
                   <Terminal size={16} /> Secure Input Node
                </div>
             </div>
@@ -325,7 +325,7 @@ export default function Home({ settings, setView, theme }) {
                   <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10"></div>
                   <div className="relative z-10 space-y-6">
                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-8 h-8 bg-blue-600 flex items-center justify-center font-bold rounded">1</div>
+                        <div className="w-8 h-8 bg-orange-600 flex items-center justify-center font-bold rounded">1</div>
                         <span className="font-bold uppercase tracking-widest">Client Identity</span>
                      </div>
 
@@ -384,8 +384,7 @@ export default function Home({ settings, setView, theme }) {
          {/* --- SECTION 3: CALCULATOR ENGINE --- */}
          <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
             {/* BG Decor */}
-            <div className="absolute top-0 right-0 w-1/3 h-full bg-blue-900/10 skew-x-12"></div>
-
+            <div className="absolute top-0 right-0 w-1/3 h-full bg-orange-900/10 skew-x-12"></div>
             <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
 
                <div className="lg:col-span-5">
@@ -397,10 +396,10 @@ export default function Home({ settings, setView, theme }) {
                      <p>Calculate your estimated shipping costs instantly using live rates from the control center.</p>
                      <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-6">
                         <div className="flex items-center gap-3">
-                           <Check size={16} className="text-blue-500" /> <span>Includes Custom Clearance</span>
+                           <Check size={16} className="text-orange-500" /> <span>Includes Custom Clearance</span>
                         </div>
                         <div className="flex items-center gap-3">
-                           <Check size={16} className="text-blue-500" /> <span>Includes Duty & Taxes</span>
+                           <Check size={16} className="text-orange-500" /> <span>Includes Duty & Taxes</span>
                         </div>
                      </div>
                   </div>
@@ -408,8 +407,8 @@ export default function Home({ settings, setView, theme }) {
 
                <div className="lg:col-span-7 bg-white text-slate-900 p-8 md:p-12 shadow-2xl relative rounded-xl">
                   <div className="flex border-b border-slate-200 mb-8">
-                     <button onClick={() => setCalcMode('sea')} className={`pb-4 px-6 text-sm font-bold uppercase tracking-widest transition-all ${calcMode === 'sea' ? 'border-b-4 border-blue-600 text-blue-600' : 'text-slate-400 hover:text-slate-600'}`}>Ocean Freight</button>
-                     <button onClick={() => setCalcMode('air')} className={`pb-4 px-6 text-sm font-bold uppercase tracking-widest transition-all ${calcMode === 'air' ? 'border-b-4 border-blue-600 text-blue-600' : 'text-slate-400 hover:text-slate-600'}`}>Air Freight</button>
+                     <button onClick={() => setCalcMode('sea')} className={`pb-4 px-6 text-sm font-bold uppercase tracking-widest transition-all ${calcMode === 'sea' ? 'border-b-4 border-orange-600 text-orange-600' : 'text-slate-400 hover:text-slate-600'}`}>Ocean Freight</button>
+                     <button onClick={() => setCalcMode('air')} className={`pb-4 px-6 text-sm font-bold uppercase tracking-widest transition-all ${calcMode === 'air' ? 'border-b-4 border-orange-600 text-orange-600' : 'text-slate-400 hover:text-slate-600'}`}>Air Freight</button>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                      <div className="space-y-6">
@@ -418,7 +417,7 @@ export default function Home({ settings, setView, theme }) {
                               {['L', 'W', 'H'].map(d => (
                                  <div key={d}>
                                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 block">{d} (CM)</label>
-                                    <input type="number" className="w-full p-3 bg-slate-50 border border-slate-200 outline-none font-mono font-bold focus:border-blue-600 rounded" placeholder="0" onChange={e => setDims({ ...dims, [d.toLowerCase()]: e.target.value })} />
+                                    <input type="number" className="w-full p-3 bg-slate-50 border border-slate-200 outline-none font-mono font-bold focus:border-orange-600 rounded" placeholder="0" onChange={e => setDims({ ...dims, [d.toLowerCase()]: e.target.value })} />
                                  </div>
                               ))}
                            </div>
@@ -426,7 +425,7 @@ export default function Home({ settings, setView, theme }) {
                            <div className="space-y-4">
                               <div>
                                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 block">Weight (KG)</label>
-                                 <input type="number" className="w-full p-4 bg-slate-50 border border-slate-200 outline-none font-mono font-bold focus:border-blue-600 rounded" placeholder="0.00" onChange={e => setDims({ ...dims, weight: e.target.value })} />
+                                 <input type="number" className="w-full p-4 bg-slate-50 border border-slate-200 outline-none font-mono font-bold focus:border-orange-600 rounded" placeholder="0.00" onChange={e => setDims({ ...dims, weight: e.target.value })} />
                               </div>
                               <div>
                                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 block">Cargo Type</label>
@@ -480,24 +479,24 @@ const RateDisplay = ({ label, value, unit, color }) => {
 };
 
 const HubCard = ({ type, icon: Icon, addr, user, onCopy, isCopied }) => (
-   <div className="border border-slate-200 bg-white hover:border-blue-500 transition-all p-8 group relative overflow-hidden rounded-xl shadow-sm">
+   <div className="border border-slate-200 bg-white hover:border-orange-500 transition-all p-8 group relative overflow-hidden rounded-xl shadow-sm">
       <div className="flex justify-between items-start mb-8">
          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-slate-50 flex items-center justify-center text-slate-900 group-hover:bg-blue-600 group-hover:text-white transition-colors rounded-lg"><Icon size={24} /></div>
+            <div className="w-12 h-12 bg-slate-50 flex items-center justify-center text-slate-900 group-hover:bg-orange-600 group-hover:text-white transition-colors rounded-lg"><Icon size={24} /></div>
             <div><h3 className="font-black text-slate-900 uppercase tracking-widest text-sm">{type} Terminal</h3><p className="text-[10px] text-slate-400 font-bold uppercase">Status: Receiving</p></div>
          </div>
       </div>
       <div className="bg-slate-50 p-6 border border-slate-100 mb-6 font-mono text-xs text-slate-600 leading-relaxed uppercase rounded-lg">
          <p className="mb-4"><strong>ADD:</strong> {addr}</p>
-         <div className="pt-4 border-t border-slate-200 text-blue-700 font-bold">MARK: {user.name ? `AFRO / ${user.name} / ${user.phone} / ${type.toUpperCase()}` : 'PENDING INPUT...'}</div>
+         <div className="pt-4 border-t border-slate-200 text-orange-700 font-bold">MARK: {user.name ? `AFRO / ${user.name} / ${user.phone} / ${type.toUpperCase()}` : 'PENDING INPUT...'}</div>
       </div>
-      <button onClick={onCopy} className={`w-full py-4 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all rounded-lg ${isCopied ? 'bg-green-600 text-white' : 'bg-slate-900 text-white hover:bg-blue-600'}`}>{isCopied ? <><Check size={16} /> Address Copied</> : <><Copy size={16} /> Copy Address</>}</button>
+      <button onClick={onCopy} className={`w-full py-4 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all rounded-lg ${isCopied ? 'bg-green-600 text-white' : 'bg-slate-900 text-white hover:bg-orange-600'}`}>{isCopied ? <><Check size={16} /> Address Copied</> : <><Copy size={16} /> Copy Address</>}</button>
    </div>
 );
 
 const FeatureCard = ({ icon: Icon, title, desc }) => (
    <div className="p-8 border border-slate-200 bg-white hover:shadow-xl transition-all group rounded-xl">
-      <Icon size={40} className="text-slate-300 mb-6 group-hover:text-blue-600 transition-colors" />
+      <Icon size={40} className="text-slate-300 mb-6 group-hover:text-orange-600 transition-colors" />
       <h3 className="font-bold text-slate-900 uppercase mb-3">{title}</h3>
       <p className="text-sm text-slate-500 leading-relaxed">{desc}</p>
    </div>

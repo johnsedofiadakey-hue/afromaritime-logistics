@@ -32,8 +32,8 @@ const DEFAULT_SETTINGS = {
    companyAddress: "Cargo Village, KIA, Accra, Ghana",
    companyEmail: "accounts@afromaritime.com",
    companyPhone: "+233 24 412 3456",
-   primaryColor: "#2563eb",
-   secondaryColor: "#1e293b",
+   primaryColor: "#f97316",
+   secondaryColor: "#0f172a",
    logoUrl: null,
    currencyRate: 15.8,
    defaultTaxRate: 0,
@@ -85,7 +85,7 @@ const generateOfficialPDF = (docData, settings, docType, currency) => {
    // -- PALETTE DEFINITION --
    const colorSlate900 = [15, 23, 42];  // Dark text
    const colorSlate500 = [100, 116, 139]; // Subtitles
-   const colorBlue600 = [37, 99, 235];  // Accents
+   const colorOrange600 = [249, 115, 22];  // Accents
 
    // -- HELPER: TEXT WRAPPING --
    const wrapText = (text, width) => doc.splitTextToSize(text || '', width);
@@ -99,7 +99,7 @@ const generateOfficialPDF = (docData, settings, docType, currency) => {
          doc.addImage(settings.logoUrl, 'JPEG', 15, 15, 30, 30, undefined, 'FAST');
       } catch (e) {
          // Clean Fallback
-         doc.setFillColor(...colorBlue600);
+         doc.setFillColor(...colorOrange600);
          doc.rect(15, 15, 10, 10, 'F');
       }
    }
@@ -256,7 +256,7 @@ const generateOfficialPDF = (docData, settings, docType, currency) => {
    doc.text("Total Due", pageWidth - 15, bankY, { align: 'right' });
 
    doc.setFontSize(16);
-   doc.setTextColor(...colorBlue600);
+   doc.setTextColor(...colorOrange600);
    doc.text(formatMoney(subtotal, currency), pageWidth - 15, bankY + 8, { align: 'right' });
 
    // Legal/Terms (Bottom)
@@ -289,7 +289,7 @@ const SettingsPanel = ({ onBack }) => {
          {/* Header */}
          <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10">
             <h2 className="text-xl font-semibold text-slate-900 flex items-center gap-3">
-               <div className="p-2 bg-blue-50 text-blue-600 rounded-lg"><Settings className="w-5 h-5" /></div>
+               <div className="p-2 bg-orange-50 text-orange-600 rounded-lg"><Settings className="w-5 h-5" /></div>
                Registry Configuration
             </h2>
             <div className="flex gap-3">
@@ -315,20 +315,20 @@ const SettingsPanel = ({ onBack }) => {
 
                <div className="space-y-3">
                   <label className="block text-xs font-medium text-slate-500">Official Company Name</label>
-                  <input className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" value={local.companyName} onChange={e => setLocal({ ...local, companyName: e.target.value })} />
+                  <input className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" value={local.companyName} onChange={e => setLocal({ ...local, companyName: e.target.value })} />
                </div>
 
                <div className="space-y-3">
                   <label className="block text-xs font-medium text-slate-500">HQ Address & Contacts</label>
-                  <textarea className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all min-h-[100px]" value={local.companyAddress} onChange={e => setLocal({ ...local, companyAddress: e.target.value })} />
+                  <textarea className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all min-h-[100px]" value={local.companyAddress} onChange={e => setLocal({ ...local, companyAddress: e.target.value })} />
                </div>
                <div className="space-y-3">
                   <label className="block text-xs font-medium text-slate-500">Email Address</label>
-                  <input className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-blue-500" value={local.companyEmail} onChange={e => setLocal({ ...local, companyEmail: e.target.value })} />
+                  <input className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-orange-500" value={local.companyEmail} onChange={e => setLocal({ ...local, companyEmail: e.target.value })} />
                </div>
                <div className="space-y-3">
                   <label className="block text-xs font-medium text-slate-500">Phone Number</label>
-                  <input className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-blue-500" value={local.companyPhone} onChange={e => setLocal({ ...local, companyPhone: e.target.value })} />
+                  <input className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-orange-500" value={local.companyPhone} onChange={e => setLocal({ ...local, companyPhone: e.target.value })} />
                </div>
             </div>
 
@@ -339,7 +339,7 @@ const SettingsPanel = ({ onBack }) => {
                <div className="space-y-3">
                   <label className="block text-xs font-medium text-slate-500">Bank Name</label>
                   <input
-                     className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-blue-500"
+                     className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-orange-500"
                      value={local.bankName}
                      onChange={e => setLocal({ ...local, bankName: e.target.value })}
                      placeholder="e.g. Ecobank Ghana"
@@ -349,7 +349,7 @@ const SettingsPanel = ({ onBack }) => {
                <div className="space-y-3">
                   <label className="block text-xs font-medium text-slate-500">Account Name</label>
                   <input
-                     className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-blue-500"
+                     className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-orange-500"
                      value={local.accountName}
                      onChange={e => setLocal({ ...local, accountName: e.target.value })}
                      placeholder="e.g. Afromaritime Logistics Ltd"
@@ -359,7 +359,7 @@ const SettingsPanel = ({ onBack }) => {
                <div className="space-y-3">
                   <label className="block text-xs font-medium text-slate-500">Account Number</label>
                   <input
-                     className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-blue-500 font-mono"
+                     className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-orange-500 font-mono"
                      value={local.accountNumber}
                      onChange={e => setLocal({ ...local, accountNumber: e.target.value })}
                      placeholder="e.g. 1441000..."
@@ -370,19 +370,19 @@ const SettingsPanel = ({ onBack }) => {
                   <label className="block text-xs font-medium text-slate-500">Exchange Rate (USD to GHS)</label>
                   <div className="flex items-center gap-2">
                      <span className="text-slate-400 text-sm font-bold min-w-[30px]">$1 =</span>
-                     <input type="number" className="w-full border border-slate-200 p-2 rounded-lg text-sm font-bold text-slate-900 outline-none focus:border-blue-500" value={local.currencyRate} onChange={e => setLocal({ ...local, currencyRate: e.target.value })} />
+                     <input type="number" className="w-full border border-slate-200 p-2 rounded-lg text-sm font-bold text-slate-900 outline-none focus:border-orange-500" value={local.currencyRate} onChange={e => setLocal({ ...local, currencyRate: e.target.value })} />
                      <span className="text-slate-400 text-sm font-bold">GHS</span>
                   </div>
                </div>
 
                <div className="space-y-3">
                   <label className="block text-xs font-medium text-slate-500">Footer Text</label>
-                  <input className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-blue-500" value={local.footerText} onChange={e => setLocal({ ...local, footerText: e.target.value })} />
+                  <input className="w-full border border-slate-200 p-2.5 rounded-lg text-sm text-slate-900 outline-none focus:border-orange-500" value={local.footerText} onChange={e => setLocal({ ...local, footerText: e.target.value })} />
                </div>
 
                <div className="space-y-3">
                   <label className="block text-xs font-medium text-slate-500">Terms & Conditions</label>
-                  <textarea className="w-full border border-slate-200 p-2.5 rounded-lg text-xs text-slate-500 outline-none focus:border-blue-500 min-h-[80px]" value={local.termsAndConditions} onChange={e => setLocal({ ...local, termsAndConditions: e.target.value })} />
+                  <textarea className="w-full border border-slate-200 p-2.5 rounded-lg text-xs text-slate-500 outline-none focus:border-orange-500 min-h-[80px]" value={local.termsAndConditions} onChange={e => setLocal({ ...local, termsAndConditions: e.target.value })} />
                </div>
             </div>
          </div>
@@ -420,17 +420,17 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
    const totalVol = docData.items.reduce((sum, item) => sum + (Number(item.cbm) || Number(item.totalVolume) || 0), 0);
    const finalTotal = subtotal * (currency === 'GHS' ? invoiceSettings.currencyRate : 1);
 
-   const inputClass = "bg-blue-50 border-b-2 border-blue-200 outline-none px-2 w-full focus:bg-white transition-all rounded-t-lg py-1";
+   const inputClass = "bg-orange-50 border-b-2 border-orange-200 outline-none px-2 w-full focus:bg-white transition-all rounded-t-lg py-1";
 
    // --- MOBILE ACCORDION COMPONENT ---
    const MobileSection = ({ id, title, icon: Icon, children }) => (
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm transition-all text-slate-900">
          <button onClick={() => setActiveSection(activeSection === id ? '' : id)} className={`w-full flex items-center justify-between p-4 ${activeSection === id ? 'bg-slate-50' : 'bg-white'}`}>
             <div className="flex items-center gap-3 font-bold text-sm">
-               <div className={`p-2 rounded-lg ${activeSection === id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'}`}><Icon size={18} /></div>
+               <div className={`p-2 rounded-lg ${activeSection === id ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-500'}`}><Icon size={18} /></div>
                {title}
             </div>
-            <ChevronDown size={16} className={`transition-transform duration-300 ${activeSection === id ? 'rotate-180 text-blue-600' : 'text-slate-300'}`} />
+            <ChevronDown size={16} className={`transition-transform duration-300 ${activeSection === id ? 'rotate-180 text-orange-600' : 'text-slate-300'}`} />
          </button>
          {activeSection === id && <div className="p-4 border-t border-slate-100 animate-in slide-in-from-top-2">{children}</div>}
       </div>
@@ -450,7 +450,7 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                {/* Mobile Actions */}
                <div className="md:hidden flex gap-2">
                   <button onClick={() => navigate('/preview')} className="bg-slate-100 p-2 rounded-lg text-slate-600"><Eye size={20} /></button>
-                  <button onClick={() => generateOfficialPDF(docData, invoiceSettings, docType, currency)} className="bg-blue-600 p-2 rounded-lg text-white shadow-lg"><Printer size={20} /></button>
+                  <button onClick={() => generateOfficialPDF(docData, invoiceSettings, docType, currency)} className="bg-orange-600 p-2 rounded-lg text-white shadow-lg"><Printer size={20} /></button>
                </div>
 
                {/* Desktop Actions */}
@@ -458,7 +458,7 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                   <button onClick={() => setIsEditing(!isEditing)} className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-black border-2 ${isEditing ? 'bg-green-600 text-white border-green-600' : 'bg-white text-slate-700'}`}>
                      {isEditing ? <Save size={16} /> : <Edit size={16} />} {isEditing ? "Finalize Preview" : "Edit Registry"}
                   </button>
-                  <button onClick={() => generateOfficialPDF(docData, invoiceSettings, docType, currency)} className="bg-blue-600 text-white px-8 py-2.5 rounded-xl font-black text-xs shadow-lg hover:bg-blue-700 flex items-center gap-2">
+                  <button onClick={() => generateOfficialPDF(docData, invoiceSettings, docType, currency)} className="bg-orange-600 text-white px-8 py-2.5 rounded-xl font-black text-xs shadow-lg hover:bg-orange-700 flex items-center gap-2">
                      <Printer size={16} /> EXPORT PDF
                   </button>
                </div>
@@ -497,12 +497,12 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                            <div><label className="text-[9px] uppercase font-bold text-slate-400">Vol</label><input type="number" value={item.cbm} onChange={e => handleItem(i, 'cbm', e.target.value)} className="w-full p-1 text-xs font-bold border rounded bg-white" /></div>
                            <div><label className="text-[9px] uppercase font-bold text-slate-400">Rate</label><input type="number" value={item.rate} onChange={e => handleItem(i, 'rate', e.target.value)} className="w-full p-1 text-xs font-bold border rounded bg-white" /></div>
                         </div>
-                        <div className="mt-2 text-right text-xs font-black text-blue-600">
+                        <div className="mt-2 text-right text-xs font-black text-orange-600">
                            Total: {formatMoney(Number(item.totalCost) || 0, 'USD')}
                         </div>
                      </div>
                   ))}
-                  <button onClick={addItem} className="w-full py-3 bg-blue-50 text-blue-600 rounded-xl text-sm font-bold flex items-center justify-center gap-2 border-2 border-blue-100 border-dashed hover:bg-blue-100">+ Add Cargo Item</button>
+                  <button onClick={addItem} className="w-full py-3 bg-orange-50 text-orange-600 rounded-xl text-sm font-bold flex items-center justify-center gap-2 border-2 border-orange-100 border-dashed hover:bg-orange-100">+ Add Cargo Item</button>
                </div>
             </MobileSection>
 
@@ -540,7 +540,7 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                      {invoiceSettings.logoUrl ? (
                         <img src={invoiceSettings.logoUrl} className="h-24 w-auto object-contain" alt="Company Logo" />
                      ) : (
-                        <div className="h-24 w-24 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-4xl font-black italic shadow-2xl">AF</div>
+                        <div className="h-24 w-24 bg-orange-600 rounded-2xl flex items-center justify-center text-white text-4xl font-black italic shadow-2xl">AF</div>
                      )}
                      <div>
                         <h1 className="text-3xl font-black uppercase tracking-tighter text-slate-900 italic leading-none">{invoiceSettings.companyName}</h1>
@@ -551,7 +551,7 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                   <div className="text-right">
                      <h2 className="text-4xl font-black text-slate-900 uppercase tracking-tighter italic leading-none">{docType}</h2>
                      <div className="mt-6 text-slate-400 text-[10px] font-black tracking-[0.3em]">
-                        REF SERIAL: {isEditing ? <input value={docData.trackingNumber} onChange={e => handleField('trackingNumber', e.target.value)} className="border-b-2 border-blue-200 outline-none w-32 text-right bg-blue-50" /> : <span className="text-slate-900 font-mono text-base italic">#{docData.trackingNumber}</span>}
+                        REF SERIAL: {isEditing ? <input value={docData.trackingNumber} onChange={e => handleField('trackingNumber', e.target.value)} className="border-b-2 border-orange-200 outline-none w-32 text-right bg-orange-50" /> : <span className="text-slate-900 font-mono text-base italic">#{docData.trackingNumber}</span>}
                      </div>
                      <p className="text-slate-900 text-xs font-black mt-2 italic">DATE: {formatDate(new Date())}</p>
                   </div>
@@ -560,7 +560,7 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                {/* CONSIGNEE / SHIPMENT INFO */}
                <div className="grid grid-cols-2 gap-16 mb-16 uppercase">
                   <div>
-                     <h3 className="text-[10px] font-black text-blue-600 tracking-[0.4em] mb-4 underline decoration-blue-100 decoration-4 underline-offset-8 italic">Consignee node</h3>
+                     <h3 className="text-[10px] font-black text-orange-600 tracking-[0.4em] mb-4 underline decoration-orange-100 decoration-4 underline-offset-8 italic">Consignee node</h3>
                      {isEditing ? (
                         <div className="space-y-4">
                            <input placeholder="Client Identity" value={docData.consigneeName} onChange={e => handleField('consigneeName', e.target.value)} className={inputClass} />
@@ -578,10 +578,10 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                   <div className="text-right bg-slate-50 p-6 rounded-3xl border-2 border-slate-100 shadow-inner">
                      <h3 className="text-[10px] font-black text-slate-400 tracking-[0.4em] mb-4 italic">Registry Telemetry</h3>
                      <div className="space-y-3 text-xs font-black">
-                        <p className="flex justify-between">ORIGIN: <span className="text-slate-900 italic underline decoration-blue-200 decoration-2">{docData.origin || 'CHINA HUB'}</span></p>
-                        <p className="flex justify-between">TARGET: <span className="text-slate-900 italic underline decoration-blue-200 decoration-2">{docData.destination || 'GHANA TERMINAL'}</span></p>
-                        <p className="flex justify-between">MODE: <span className="text-slate-900 italic underline decoration-blue-200 decoration-2">{docData.mode || 'SEA FREIGHT'}</span></p>
-                        {docData.containerId && <p className="flex justify-between">CONTAINER: <span className="font-mono text-blue-600 bg-white px-2 py-0.5 rounded border border-slate-200 italic shadow-sm">{docData.containerId}</span></p>}
+                        <p className="flex justify-between">ORIGIN: <span className="text-slate-900 italic underline decoration-orange-200 decoration-2">{docData.origin || 'CHINA HUB'}</span></p>
+                        <p className="flex justify-between">TARGET: <span className="text-slate-900 italic underline decoration-orange-200 decoration-2">{docData.destination || 'GHANA TERMINAL'}</span></p>
+                        <p className="flex justify-between">MODE: <span className="text-slate-900 italic underline decoration-orange-200 decoration-2">{docData.mode || 'SEA FREIGHT'}</span></p>
+                        {docData.containerId && <p className="flex justify-between">CONTAINER: <span className="font-mono text-orange-600 bg-white px-2 py-0.5 rounded border border-slate-200 italic shadow-sm">{docData.containerId}</span></p>}
                      </div>
                   </div>
                </div>
@@ -605,14 +605,14 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                               {isEditing ? <input value={item.description} onChange={e => handleItem(i, 'description', e.target.value)} className={inputClass} placeholder="Cargo Designation..." /> : <div className="font-black text-slate-900 italic tracking-tight">{item.description || item.trackingNumber || 'General Cargo'}</div>}
                            </td>
                            <td className="py-5 text-right font-black italic">
-                              {isEditing ? <input type="number" value={item.quantity} onChange={e => handleItem(i, 'quantity', e.target.value)} className="w-16 bg-blue-50 text-right p-1 rounded font-black outline-none border-b border-blue-200" /> : item.quantity || 1}
+                              {isEditing ? <input type="number" value={item.quantity} onChange={e => handleItem(i, 'quantity', e.target.value)} className="w-16 bg-orange-50 text-right p-1 rounded font-black outline-none border-b border-orange-200" /> : item.quantity || 1}
                            </td>
                            <td className="py-5 text-right font-mono text-slate-600 font-black">
-                              {isEditing ? <input type="number" value={item.cbm} onChange={e => handleItem(i, 'cbm', e.target.value)} className="w-20 bg-blue-50 text-right p-1 rounded font-black outline-none border-b border-blue-200" /> : Number(item.cbm || 0).toFixed(3)}
+                              {isEditing ? <input type="number" value={item.cbm} onChange={e => handleItem(i, 'cbm', e.target.value)} className="w-20 bg-orange-50 text-right p-1 rounded font-black outline-none border-b border-orange-200" /> : Number(item.cbm || 0).toFixed(3)}
                            </td>
                            {isEditing && (
-                              <td className="py-5 text-right font-black italic text-blue-600">
-                                 <input type="number" value={item.rate} onChange={e => handleItem(i, 'rate', e.target.value)} className="w-20 bg-blue-50 text-right p-1 rounded font-black outline-none border-b border-blue-200" />
+                              <td className="py-5 text-right font-black italic text-orange-600">
+                                 <input type="number" value={item.rate} onChange={e => handleItem(i, 'rate', e.target.value)} className="w-20 bg-orange-50 text-right p-1 rounded font-black outline-none border-b border-orange-200" />
                               </td>
                            )}
                            <td className="py-5 text-right font-black text-slate-950 italic text-base">
@@ -632,7 +632,7 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                         <td className="py-6 text-right font-black italic">{docData.items.length} Nodes</td>
                         <td className="py-6 text-right font-black italic text-slate-600 underline decoration-slate-200 underline-offset-8">{totalVol.toFixed(3)} m³</td>
                         {isEditing && <td></td>}
-                        <td className="py-6 text-right font-black text-3xl italic tracking-tighter text-blue-600">
+                        <td className="py-6 text-right font-black text-3xl italic tracking-tighter text-orange-600">
                            {formatMoney(finalTotal, currency)}
                         </td>
                         {isEditing && <td></td>}
@@ -641,7 +641,7 @@ const InvoiceEditor = ({ data, mode = "invoice", onBack }) => {
                </table>
 
                {isEditing && (
-                  <button onClick={addItem} className="flex items-center gap-3 text-[11px] font-black text-blue-600 hover:text-blue-900 tracking-[0.3em] mb-12 bg-blue-50 px-6 py-3 rounded-2xl shadow-sm transition-all active:scale-95 italic border-2 border-blue-100">
+                  <button onClick={addItem} className="flex items-center gap-3 text-[11px] font-black text-orange-600 hover:text-orange-900 tracking-[0.3em] mb-12 bg-orange-50 px-6 py-3 rounded-2xl shadow-sm transition-all active:scale-95 italic border-2 border-orange-100">
                      <Plus size={18} strokeWidth={3} /> Append cargo node
                   </button>
                )}
@@ -722,7 +722,7 @@ const OperationsDashboard = () => {
          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
             <div>
                <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
-                  <div className="bg-white p-2 border border-slate-200 rounded-lg text-blue-600 shadow-sm"><Receipt size={24} /></div>
+                  <div className="bg-white p-2 border border-slate-200 rounded-lg text-orange-600 shadow-sm"><Receipt size={24} /></div>
                   Finance & Invoicing
                </h1>
                <p className="text-sm text-slate-500 mt-1 ml-1">Manage invoices, manifests, and billing protocols.</p>
@@ -735,8 +735,8 @@ const OperationsDashboard = () => {
 
          {/* INTERFACE TABS */}
          <div className="flex gap-1 mb-6 border-b border-slate-200">
-            <button onClick={() => setActiveTab('all')} className={`pb-3 px-4 text-sm font-medium transition-all relative ${activeTab === 'all' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-slate-500 hover:text-slate-700'}`}>Individual Shipments</button>
-            <button onClick={() => setActiveTab('containers')} className={`pb-3 px-4 text-sm font-medium transition-all relative ${activeTab === 'containers' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-slate-500 hover:text-slate-700'}`}>Container Manifests</button>
+            <button onClick={() => setActiveTab('all')} className={`pb-3 px-4 text-sm font-medium transition-all relative ${activeTab === 'all' ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-500 hover:text-slate-700'}`}>Individual Shipments</button>
+            <button onClick={() => setActiveTab('containers')} className={`pb-3 px-4 text-sm font-medium transition-all relative ${activeTab === 'containers' ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-500 hover:text-slate-700'}`}>Container Manifests</button>
          </div>
 
          {/* REGISTRY DATA TABLE */}
@@ -757,14 +757,14 @@ const OperationsDashboard = () => {
                         <tbody className="divide-y divide-slate-100">
                            {shipments.map(s => (
                               <tr key={s.id} className="hover:bg-slate-50 transition-colors group">
-                                 <td className="p-4 font-mono text-blue-600 font-medium">{s.trackingNumber}</td>
+                                 <td className="p-4 font-mono text-orange-600 font-medium">{s.trackingNumber}</td>
                                  <td className="p-4">
                                     <div className="font-medium text-slate-900">{s.consigneeName}</div>
                                     <div className="text-xs text-slate-400 mt-0.5">{s.consigneePhone}</div>
                                  </td>
                                  <td className="p-4 text-right font-medium text-slate-900">${s.totalCost}</td>
                                  <td className="p-4 text-right">
-                                    <button onClick={() => handleGenerate(s, 'invoice')} className="bg-white border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-xs font-medium hover:border-blue-300 hover:text-blue-600 transition-all flex items-center gap-1.5 ml-auto shadow-sm"><Plus size={14} /> Create</button>
+                                    <button onClick={() => handleGenerate(s, 'invoice')} className="bg-white border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-xs font-medium hover:border-orange-300 hover:text-orange-600 transition-all flex items-center gap-1.5 ml-auto shadow-sm"><Plus size={14} /> Create</button>
                                  </td>
                               </tr>
                            ))}
@@ -779,7 +779,7 @@ const OperationsDashboard = () => {
                         <div key={s.id} className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm space-y-3">
                            <div className="flex justify-between items-start">
                               <div>
-                                 <span className="font-mono text-blue-600 font-bold text-sm">#{s.trackingNumber}</span>
+                                 <span className="font-mono text-orange-600 font-bold text-sm">#{s.trackingNumber}</span>
                                  <h4 className="font-bold text-slate-900">{s.consigneeName}</h4>
                               </div>
                               <span className="font-bold text-slate-900">${s.totalCost}</span>
@@ -810,7 +810,7 @@ const OperationsDashboard = () => {
                            {containerGroups.map(c => (
                               <tr key={c.id} className="hover:bg-slate-50 transition-colors">
                                  <td className="p-4 flex items-center gap-3 font-mono font-medium text-slate-900">
-                                    <div className="w-8 h-8 bg-blue-50 text-blue-600 rounded flex items-center justify-center"><Container size={16} /></div>
+                                    <div className="w-8 h-8 bg-orange-50 text-orange-600 rounded flex items-center justify-center"><Container size={16} /></div>
                                     {c.id}
                                  </td>
                                  <td className="p-4 text-slate-600">{c.count} items</td>
@@ -830,7 +830,7 @@ const OperationsDashboard = () => {
                      {containerGroups.map(c => (
                         <div key={c.id} className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm space-y-3">
                            <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center"><Container size={20} /></div>
+                              <div className="w-10 h-10 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center"><Container size={20} /></div>
                               <div>
                                  <span className="font-mono text-slate-900 font-bold block">{c.id}</span>
                                  <span className="text-xs text-slate-500">{c.count} Items</span>

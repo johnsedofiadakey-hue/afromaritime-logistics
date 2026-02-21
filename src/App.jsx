@@ -115,15 +115,15 @@ function MainLayout() {
       <div className="h-screen w-full flex flex-col items-center justify-center bg-white text-slate-900 font-sans relative overflow-hidden uppercase font-bold">
         <div className="relative flex flex-col items-center z-10 space-y-8">
           <div className="relative group">
-            <div className="w-24 h-24 border-[6px] border-slate-100 border-t-blue-600 rounded-full animate-spin"></div>
-            <div className="absolute inset-0 flex items-center justify-center font-black text-xl text-blue-600">AF</div>
+            <div className="w-24 h-24 border-[6px] border-slate-100 border-t-orange-600 rounded-full animate-spin"></div>
+            <div className="absolute inset-0 flex items-center justify-center font-black text-xl text-orange-600">AF</div>
           </div>
 
           <div className="text-center space-y-4">
             <h2 className="text-4xl font-black uppercase tracking-widest text-slate-900 italic">Afromaritime</h2>
             <div className="flex items-center justify-center gap-4 text-[10px] text-slate-400 font-black uppercase tracking-[0.4em]">
               <span>Establishing Node</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-600 animate-pulse"></span>
               <span>Terminal Sync</span>
             </div>
           </div>
@@ -173,7 +173,7 @@ function MainLayout() {
 
   // Public Interface Router
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900 flex flex-col selection:bg-blue-600 selection:text-white uppercase font-bold">
+    <div className="min-h-screen bg-white font-sans text-slate-900 flex flex-col selection:bg-orange-600 selection:text-white uppercase font-bold">
       <Navbar
         setView={setView}
         currentView={view}

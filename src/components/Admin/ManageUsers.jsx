@@ -93,7 +93,7 @@ const ManageUsers = () => {
     return (
         <div className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm animate-in fade-in">
             <div className="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
-                <div className="bg-blue-50 text-blue-600 p-2 rounded-lg"><UserPlus size={20} /></div>
+                <div className="bg-orange-50 text-orange-600 p-2 rounded-lg"><UserPlus size={20} /></div>
                 <div>
                     <h3 className="font-bold text-slate-900 text-lg uppercase tracking-tight">Onboard Personnel</h3>
                     <p className="text-xs text-slate-500">Grant terminal access to new operators.</p>
@@ -108,7 +108,7 @@ const ManageUsers = () => {
                             type="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold outline-none focus:border-blue-500 transition-all"
+                            className="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold outline-none focus:border-orange-500 transition-all"
                             placeholder="agent@afromaritime.com"
                             required
                         />
@@ -118,7 +118,7 @@ const ManageUsers = () => {
                         <select
                             value={role}
                             onChange={(e) => setRole(e.target.value)}
-                            className="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold outline-none focus:border-blue-500 transition-all"
+                            className="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold outline-none focus:border-orange-500 transition-all"
                         >
                             <option value="admin">Admin (Full Access)</option>
                             <option value="editor">Editor (Logistics Only)</option>
@@ -133,7 +133,7 @@ const ManageUsers = () => {
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold outline-none focus:border-blue-500 transition-all"
+                        className="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold outline-none focus:border-orange-500 transition-all"
                         placeholder="••••••••"
                         required
                         minLength={6}
@@ -144,7 +144,7 @@ const ManageUsers = () => {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full md:w-auto px-6 py-3 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-blue-600 shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 transition-all"
+                        className="w-full md:w-auto px-6 py-3 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-orange-600 shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 transition-all"
                     >
                         {loading ? 'Processing...' : 'Generate Access Key'}
                     </button>

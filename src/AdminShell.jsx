@@ -25,20 +25,20 @@ export const AdminLoginScreen = ({ settings, onLogin, setView }) => {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
       <div className="bg-white p-12 rounded-[2.5rem] shadow-xl w-full max-w-lg border border-slate-200">
         <div className="text-center mb-10">
-          <div className="w-20 h-20 bg-blue-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-6">
+          <div className="w-20 h-20 bg-orange-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-6">
             <ShieldCheck size={40} />
           </div>
           <h2 className="text-3xl font-black uppercase italic">Registry Login</h2>
         </div>
         <form onSubmit={handleAuth} className="space-y-8">
-          <input 
-            type="password" 
-            placeholder="ENTER PASSCODE" 
-            className="w-full pl-6 py-5 bg-slate-50 border-2 rounded-2xl outline-none text-center text-xl tracking-widest"
+          <input
+            type="password"
+            placeholder="ENTER PASSCODE"
+            className="w-full pl-6 py-5 bg-slate-50 border-2 rounded-2xl outline-none text-center text-xl tracking-widest focus:border-orange-600 transition-all"
             value={passcode}
             onChange={(e) => setPasscode(e.target.value)}
           />
-          <button className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-blue-600 transition-all flex items-center justify-center gap-4">
+          <button className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-orange-600 transition-all flex items-center justify-center gap-4">
             {isProcessing ? <Loader2 className="animate-spin" /> : "AUTHENTICATE"}
           </button>
         </form>

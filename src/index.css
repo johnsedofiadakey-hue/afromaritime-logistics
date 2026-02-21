@@ -8,10 +8,13 @@
 
 /* 2. DYNAMIC THEME NODES */
 :root {
-  --primary: #2563eb;
+  --primary: #f97316;
+  /* Orange */
   --secondary: #0f172a;
-  --accent: #3b82f6;
-  font-family: 'Inter', system-ui, sans-serif; /* Fallback font stack */
+  /* Blue-black */
+  --accent: #fb923c;
+  /* Light Orange */
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 /* 3. GLOBAL RESET & INDUSTRIAL SMOOTHING */
@@ -23,10 +26,12 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   width: 100%;
-  overflow-x: hidden; /* Fixes floating/overflowing images */
+  overflow-x: hidden;
+  /* Fixes floating/overflowing images */
   background-color: #ffffff;
   color: #0f172a;
   scroll-behavior: smooth;
@@ -72,8 +77,13 @@ body {
 
 /* 7. ANIMATION NODES */
 @keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .animate-spin-slow {

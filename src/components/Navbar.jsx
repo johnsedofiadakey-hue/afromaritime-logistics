@@ -52,7 +52,7 @@ export default function Navbar({ setView, currentView, settings, cartCount = 0 }
               className="h-10 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-blue-600/20 group-hover:rotate-12 transition-transform duration-300">
+            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center text-white shadow-lg shadow-orange-500/20 group-hover:rotate-12 transition-transform duration-300">
               <Ship size={20} />
             </div>
           )}
@@ -75,8 +75,8 @@ export default function Navbar({ setView, currentView, settings, cartCount = 0 }
               key={link.id}
               onClick={() => handleNav(link.id)}
               className={`relative px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all duration-300 ${currentView === link.id
-                  ? 'bg-slate-900 text-white shadow-lg shadow-slate-900/20 translate-y-[-1px]'
-                  : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+                ? 'bg-slate-900 text-white shadow-lg shadow-slate-900/20 translate-y-[-1px]'
+                : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
                 }`}
             >
               <link.icon size={16} />
@@ -115,12 +115,12 @@ export default function Navbar({ setView, currentView, settings, cartCount = 0 }
                 key={link.id}
                 onClick={() => handleNav(link.id)}
                 className={`w-full p-5 rounded-2xl flex items-center justify-between font-bold text-sm transition-all active:scale-[0.98] ${currentView === link.id
-                    ? 'bg-slate-900 text-white shadow-xl shadow-slate-900/10'
-                    : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
+                  ? 'bg-slate-900 text-white shadow-xl shadow-slate-900/10'
+                  : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
                   }`}
               >
                 <div className="flex items-center gap-4">
-                  <link.icon size={22} className={currentView === link.id ? 'text-blue-400' : 'text-slate-400'} />
+                  <link.icon size={22} className={currentView === link.id ? 'text-orange-400' : 'text-slate-400'} />
                   <span className="tracking-tight">{link.label}</span>
                 </div>
 

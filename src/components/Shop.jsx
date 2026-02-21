@@ -98,7 +98,7 @@ export default function Shop({
 
                {/* Title */}
                <div className="flex items-center gap-3 w-full md:w-auto">
-                  <div className="bg-blue-600 text-white p-2 rounded-lg"><Store size={20} /></div>
+                  <div className="bg-orange-600 text-white p-2 rounded-lg"><Store size={20} /></div>
                   <div>
                      <h1 className="text-lg font-black uppercase tracking-tight text-slate-900">Global Sourcing Mart</h1>
                      <p className="text-xs text-slate-500 font-bold uppercase tracking-widest">Factory Direct Prices</p>
@@ -113,7 +113,7 @@ export default function Shop({
                      placeholder="Search products..."
                      value={searchQuery}
                      onChange={(e) => setSearchQuery(e.target.value)}
-                     className="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-transparent focus:bg-white focus:border-blue-500 rounded-lg outline-none transition-all text-sm font-bold"
+                     className="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-transparent focus:bg-white focus:border-orange-500 rounded-lg outline-none transition-all text-sm font-bold"
                   />
                </div>
 
@@ -139,8 +139,8 @@ export default function Shop({
                      key={idx}
                      onClick={() => setActiveCategory(cat)}
                      className={`text-xs font-bold uppercase tracking-wide whitespace-nowrap pb-1 border-b-2 transition-colors ${activeCategory === cat
-                           ? 'border-blue-600 text-blue-600'
-                           : 'border-transparent text-slate-500 hover:text-slate-800'
+                        ? 'border-orange-600 text-orange-600'
+                        : 'border-transparent text-slate-500 hover:text-slate-800'
                         }`}
                   >
                      {cat}
@@ -157,7 +157,7 @@ export default function Shop({
                   <Package size={64} className="mb-4 text-slate-300" />
                   <h3 className="text-xl font-bold text-slate-900 mb-2">No Products Found</h3>
                   <p className="max-w-xs text-center text-sm">We couldn't find any items matching your search. Try adjusting your filters.</p>
-                  <button onClick={() => { setActiveCategory('All'); setSearchQuery('') }} className="mt-6 text-blue-600 font-bold text-sm hover:underline">Clear Filters</button>
+                  <button onClick={() => { setActiveCategory('All'); setSearchQuery('') }} className="mt-6 text-orange-600 font-bold text-sm hover:underline">Clear Filters</button>
                </div>
             ) : (
                // PRODUCT GRID
@@ -191,10 +191,10 @@ export default function Shop({
                            <p className="text-xs text-slate-500 mb-4 line-clamp-2 flex-1">{product.description || "High quality industrial sourcing."}</p>
 
                            <div className="flex items-center justify-between pt-4 border-t border-slate-100 mt-auto">
-                              <span className="text-xl font-black text-blue-600">${product.price}</span>
+                              <span className="text-xl font-black text-orange-600">${product.price}</span>
                               <button
                                  onClick={() => addToCart(product)}
-                                 className="bg-slate-900 hover:bg-blue-600 text-white p-2 rounded-lg transition-colors shadow-sm"
+                                 className="bg-slate-900 hover:bg-orange-600 text-white p-2 rounded-lg transition-colors shadow-sm"
                                  title="Add to Cart"
                               >
                                  <Plus size={20} />
@@ -219,7 +219,7 @@ export default function Shop({
                   {/* Cart Header */}
                   <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
                      <h2 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-                        <ShoppingCart className="text-blue-600" /> Your Order
+                        <ShoppingCart className="text-orange-600" /> Your Order
                      </h2>
                      <button onClick={() => setIsCartOpen(false)} className="p-2 hover:bg-white rounded-full text-slate-500 transition-colors">
                         <X size={24} />
@@ -232,7 +232,7 @@ export default function Shop({
                         <div className="h-full flex flex-col items-center justify-center text-slate-400 space-y-4">
                            <ShoppingBag size={48} className="opacity-20" />
                            <p className="font-bold text-sm">Your cart is empty.</p>
-                           <button onClick={() => setIsCartOpen(false)} className="text-blue-600 font-bold text-xs uppercase tracking-widest hover:underline">Start Browsing</button>
+                           <button onClick={() => setIsCartOpen(false)} className="text-orange-600 font-bold text-xs uppercase tracking-widest hover:underline">Start Browsing</button>
                         </div>
                      ) : (
                         cart.map((item) => (

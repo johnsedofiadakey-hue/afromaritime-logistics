@@ -28,12 +28,12 @@ const Login = ({ onSuccess, setView }) => {
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 font-sans relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none opacity-40">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.05)_0%,transparent_70%)]"></div>
+        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.05)_0%,transparent_70%)]"></div>
       </div>
 
       <div className="bg-white border border-slate-200 p-8 md:p-12 rounded-[2.5rem] shadow-[0_40px_100px_rgba(0,0,0,0.05)] w-full max-w-lg relative z-10 animate-in fade-in zoom-in duration-700">
         <div className="text-center mb-10 font-bold uppercase">
-          <div className="w-20 h-20 bg-blue-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-blue-600/20">
+          <div className="w-20 h-20 bg-orange-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-orange-600/20">
             <ShieldCheck size={40} strokeWidth={2.5} />
           </div>
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight mb-2 italic">Terminal Access</h2>
@@ -48,7 +48,7 @@ const Login = ({ onSuccess, setView }) => {
             <input
               type="email"
               placeholder="OPERATOR ID (EMAIL)"
-              className="w-full pl-14 pr-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none font-bold text-slate-900 focus:border-blue-600 focus:bg-white transition-all"
+              className="w-full pl-14 pr-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none font-bold text-slate-900 focus:border-orange-600 focus:bg-white transition-all"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -62,7 +62,7 @@ const Login = ({ onSuccess, setView }) => {
             <input
               type="password"
               placeholder="SECURITY KEY"
-              className="w-full pl-14 pr-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none font-bold text-slate-900 focus:border-blue-600 focus:bg-white transition-all"
+              className="w-full pl-14 pr-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none font-bold text-slate-900 focus:border-orange-600 focus:bg-white transition-all"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -77,7 +77,7 @@ const Login = ({ onSuccess, setView }) => {
 
           <button
             disabled={loading}
-            className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-blue-600 active:scale-[0.98] transition-all shadow-xl flex items-center justify-center gap-4 disabled:opacity-50"
+            className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-orange-600 active:scale-[0.98] transition-all shadow-xl flex items-center justify-center gap-4 disabled:opacity-50"
           >
             {loading ? (
               <Loader2 className="animate-spin" size={24} />
