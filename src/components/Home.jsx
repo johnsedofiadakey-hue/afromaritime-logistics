@@ -469,7 +469,7 @@ export default function Home({ settings, setView, theme }) {
 
 // --- SUB-COMPONENTS ---
 const RateDisplay = ({ label, value, unit, color }) => {
-   const colors = { green: 'text-green-400', blue: 'text-blue-400', purple: 'text-purple-400', orange: 'text-orange-400' };
+   const colors = { green: 'text-green-400', blue: 'text-slate-400', purple: 'text-purple-400', orange: 'text-orange-400' };
    return (
       <div className="flex justify-between items-center text-sm border-b border-slate-700/50 pb-2 last:border-0 last:pb-0">
          <span className="text-slate-400 font-medium">{label}</span>

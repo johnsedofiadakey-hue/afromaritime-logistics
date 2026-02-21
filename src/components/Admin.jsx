@@ -785,7 +785,7 @@ export default function Admin({
                               <FormInput label="Phone Number" value={manifestForm.consigneePhone} onChange={v => setManifestForm(p => ({ ...p, consigneePhone: v }))} />
                            </div>
                            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4">
-                              <div className="space-y-1"><label className="text-xs font-bold text-slate-500">Tracking Number</label><div className="flex gap-2"><input className="flex-1 p-2 border border-slate-300 rounded text-sm font-mono font-bold text-blue-600 outline-none" value={manifestForm.trackingNumber} onChange={e => setManifestForm(p => ({ ...p, trackingNumber: e.target.value }))} /><button onClick={generateTrackingID} className="p-2 bg-white border border-slate-300 rounded text-slate-500 hover:text-blue-600"><Check size={16} /></button></div></div>
+                              <div className="space-y-1"><label className="text-xs font-bold text-slate-500">Tracking Number</label><div className="flex gap-2"><input className="flex-1 p-2 border border-slate-300 rounded text-sm font-mono font-bold text-orange-600 outline-none" value={manifestForm.trackingNumber} onChange={e => setManifestForm(p => ({ ...p, trackingNumber: e.target.value }))} /><button onClick={generateTrackingID} className="p-2 bg-white border border-slate-300 rounded text-slate-500 hover:text-orange-600"><Check size={16} /></button></div></div>
                               <FormInput label="Container ID" value={manifestForm.containerId} onChange={v => setManifestForm(p => ({ ...p, containerId: v }))} />
                            </div>
                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -804,7 +804,7 @@ export default function Admin({
                                     </div>
                                  </div>
                               ))}
-                              <button onClick={() => setManifestForm(p => ({ ...p, items: [...(p.items || []), { description: '', quantity: 1, cbm: 0 }] }))} className="text-xs font-bold text-blue-600 hover:underline mt-2 flex items-center gap-1"><Plus size={12} /> Append Item</button>
+                              <button onClick={() => setManifestForm(p => ({ ...p, items: [...(p.items || []), { description: '', quantity: 1, cbm: 0 }] }))} className="text-xs font-bold text-orange-600 hover:underline mt-2 flex items-center gap-1"><Plus size={12} /> Append Item</button>
                            </div>
                         </div>
                      )}
@@ -855,7 +855,7 @@ export default function Admin({
                   </div>
                   <div className="p-6 border-t border-slate-100 bg-slate-50 flex justify-end gap-3">
                      <button onClick={() => setIsModalOpen(false)} className="px-6 py-2 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-200 transition-colors">Abort</button>
-                     <button onClick={handleFormSubmit} className="px-8 py-2 bg-blue-600 text-white rounded-lg text-xs font-bold shadow-lg hover:bg-blue-700 flex items-center gap-2"><Save size={14} /> Commit to Cloud</button>
+                     <button onClick={handleFormSubmit} className="px-8 py-2 bg-orange-600 text-white rounded-lg text-xs font-bold shadow-lg hover:bg-orange-700 flex items-center gap-2"><Save size={14} /> Commit to Cloud</button>
                   </div>
                </div>
             </div>
@@ -881,16 +881,16 @@ export default function Admin({
 
 // --- SUB-COMPONENTS ---
 const SidebarLink = ({ id, icon: Icon, label, active, setActive, badge }) => (
-   <button onClick={() => setActive(id)} className={`w-full flex justify-between items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${active === id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}>
+   <button onClick={() => setActive(id)} className={`w-full flex justify-between items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${active === id ? 'bg-orange-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}>
       <div className="flex items-center gap-3"><Icon size={18} /> {label}</div>
       {badge > 0 && <span className="bg-red-500 text-white px-2 py-0.5 rounded-full text-[10px] font-bold">{badge}</span>}
    </button>
 );
 
 const StatCard = ({ label, value, icon: Icon, color }) => {
-   const colors = { blue: 'bg-blue-50 text-blue-600', green: 'bg-green-50 text-green-600', slate: 'bg-slate-50 text-slate-600', purple: 'bg-purple-50 text-purple-600' };
+   const colors = { orange: 'bg-orange-50 text-orange-600', green: 'bg-green-50 text-green-600', slate: 'bg-slate-50 text-slate-600', purple: 'bg-purple-50 text-purple-600' };
    return (
-      <div className="bg-white p-4 md:p-6 border border-slate-200 rounded-2xl shadow-sm hover:border-blue-200 transition-colors">
+      <div className="bg-white p-4 md:p-6 border border-slate-200 rounded-2xl shadow-sm hover:border-orange-200 transition-colors">
          <div className={`p-2 rounded-lg ${colors[color] || 'bg-slate-50'} mb-3 w-fit`}><Icon size={20} /></div>
          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">{label}</p>
          <p className="text-2xl font-bold text-slate-900">{value}</p>
@@ -901,6 +901,6 @@ const StatCard = ({ label, value, icon: Icon, color }) => {
 const FormInput = ({ label, value, onChange }) => (
    <div className="space-y-1 flex-1">
       <label className="text-xs font-bold text-slate-500">{label}</label>
-      <input className="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-medium outline-none focus:border-blue-500 transition-all bg-white" value={value || ''} onChange={e => onChange(e.target.value)} autoComplete="off" />
+      <input className="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-medium outline-none focus:border-orange-500 transition-all bg-white" value={value || ''} onChange={e => onChange(e.target.value)} autoComplete="off" />
    </div>
 );
