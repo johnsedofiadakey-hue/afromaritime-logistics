@@ -4,12 +4,12 @@ import { getFirestore } from "firebase/firestore";
 
 // --- AFROMARITIME LOGISTICS CLOUD CONFIGURATION ---
 const firebaseConfig = {
-  apiKey: "AIzaSyA2HzVUp5QIzAwl2bjeoNX8wmZ8VrL3W-8",
-  authDomain: "jaybesinlogistics-38770.firebaseapp.com",
-  projectId: "jaybesinlogistics-38770",
-  storageBucket: "jaybesinlogistics-38770.firebasestorage.app",
-  messagingSenderId: "873061880012",
-  appId: "1:873061880012:web:4a32a452d51890d7133269"
+  apiKey: "AIzaSyCkYA_NHUzA42PqS2reM1D7NG2NlmXOfTM",
+  authDomain: "afromaritmelogistics.firebaseapp.com",
+  projectId: "afromaritmelogistics",
+  storageBucket: "afromaritmelogistics.firebasestorage.app",
+  messagingSenderId: "356049972886",
+  appId: "1:356049972886:web:780fd921f635818df3dcb7"
 };
 
 // 1. Initialize the Firebase Application
